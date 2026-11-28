@@ -8,9 +8,12 @@ error_analysis/ with <name> taken from the predictions directory. The TSV holds
 the top pairs; the JSON holds every pair plus example crops, so a frequent
 confusion can be inspected against the images that produced it.
 
-Substitutions are Tangut-to-Tangut by default. Counts here are lower than
-evaluate.py's totals by exactly the substitutions involving a non-Tangut
-character; pass --include-non-tangut to fold those in.
+By default, punctuation is removed from reference and prediction before
+alignment, as in evaluate.py, and only Tangut-to-Tangut substitutions are
+reported. Counts here are lower than evaluate.py's totals by exactly the
+substitutions involving another non-Tangut character, such as the unknown
+symbol; pass --include-non-tangut to align the raw text, punctuation included,
+and report every substitution.
 """
 
 from __future__ import annotations
@@ -117,7 +120,11 @@ def analyse(
 
     for sample_id, prediction in predictions.items():
         row = manifest[sample_id]
-        for operation in align_edits(row["text"], prediction):
+        reference = row["text"]
+        if tangut_only:
+            reference = evaluate.strip_punctuation(reference)
+            prediction = evaluate.strip_punctuation(prediction)
+        for operation in align_edits(reference, prediction):
             totals[operation.kind] += 1
             if operation.kind == "substitution":
                 assert operation.reference is not None and operation.prediction is not None
@@ -227,7 +234,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--include-non-tangut",
         action="store_true",
-        help="include punctuation and any other Unicode substitutions",
+        help="align the raw text, punctuation included, and report every substitution",
     )
     parser.add_argument(
         "--allow-partial",

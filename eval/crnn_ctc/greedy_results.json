@@ -1,0 +1,429 @@
+{
+  "input": {
+    "expected": 7800,
+    "matched": 7800,
+    "missing": 0,
+    "unmatched": 0,
+    "allow_partial": false
+  },
+  "overall": {
+    "n": 7800,
+    "cer": 0.12771120431396046,
+    "substitutions": 12561,
+    "deletions": 183,
+    "insertions": 45,
+    "reference_characters": 100140,
+    "cer_with_punctuation": 0.12395653010194269,
+    "exact": 0.48628205128205126
+  },
+  "by": {
+    "tier": {
+      "light": {
+        "n": 1950,
+        "cer": 0.04685874349739896,
+        "substitutions": 1162,
+        "deletions": 5,
+        "insertions": 4,
+        "reference_characters": 24990,
+        "cer_with_punctuation": 0.0451252408477842,
+        "exact": 0.6071794871794872
+      },
+      "clean": {
+        "n": 1950,
+        "cer": 0.03281499202551834,
+        "substitutions": 818,
+        "deletions": 4,
+        "insertions": 1,
+        "reference_characters": 25080,
+        "cer_with_punctuation": 0.031593090211132435,
+        "exact": 0.6907692307692308
+      },
+      "medium": {
+        "n": 1950,
+        "cer": 0.06949760765550239,
+        "substitutions": 1736,
+        "deletions": 2,
+        "insertions": 5,
+        "reference_characters": 25080,
+        "cer_with_punctuation": 0.06743827160493827,
+        "exact": 0.5379487179487179
+      },
+      "heavy": {
+        "n": 1950,
+        "cer": 0.3622248899559824,
+        "substitutions": 8845,
+        "deletions": 172,
+        "insertions": 35,
+        "reference_characters": 24990,
+        "cer_with_punctuation": 0.3509976976208749,
+        "exact": 0.10923076923076923
+      }
+    },
+    "layout": {
+      "horizontal": {
+        "n": 3900,
+        "cer": 0.12334731376073498,
+        "substitutions": 6075,
+        "deletions": 82,
+        "insertions": 19,
+        "reference_characters": 50070,
+        "cer_with_punctuation": 0.11969609540296211,
+        "exact": 0.4958974358974359
+      },
+      "vertical": {
+        "n": 3900,
+        "cer": 0.13207509486718594,
+        "substitutions": 6486,
+        "deletions": 101,
+        "insertions": 26,
+        "reference_characters": 50070,
+        "cer_with_punctuation": 0.12821696480092326,
+        "exact": 0.4766666666666667
+      }
+    },
+    "font": {
+      "mojikyo-tangut-1-1": {
+        "n": 1560,
+        "cer": 0.13366287197922908,
+        "substitutions": 2613,
+        "deletions": 57,
+        "insertions": 7,
+        "reference_characters": 20028,
+        "cer_with_punctuation": 0.12997691863819966,
+        "exact": 0.5
+      },
+      "new-tangut-std-v2-008": {
+        "n": 1560,
+        "cer": 0.0920211703614939,
+        "substitutions": 1819,
+        "deletions": 14,
+        "insertions": 10,
+        "reference_characters": 20028,
+        "cer_with_punctuation": 0.08958453548759376,
+        "exact": 0.533974358974359
+      },
+      "notoseriftangut-regular": {
+        "n": 1560,
+        "cer": 0.09356900339524665,
+        "substitutions": 1864,
+        "deletions": 4,
+        "insertions": 6,
+        "reference_characters": 20028,
+        "cer_with_punctuation": 0.09073860357761108,
+        "exact": 0.5403846153846154
+      },
+      "tangut-n4694-v3-10": {
+        "n": 1560,
+        "cer": 0.11359097263830636,
+        "substitutions": 2233,
+        "deletions": 32,
+        "insertions": 10,
+        "reference_characters": 20028,
+        "cer_with_punctuation": 0.11030967493748797,
+        "exact": 0.5429487179487179
+      },
+      "tangut-twu-regular-v1-007": {
+        "n": 1560,
+        "cer": 0.20571200319552627,
+        "substitutions": 4032,
+        "deletions": 76,
+        "insertions": 12,
+        "reference_characters": 20028,
+        "cer_with_punctuation": 0.19917291786882094,
+        "exact": 0.3141025641025641
+      }
+    },
+    "doc": {
+      "beaudouin_these": {
+        "n": 520,
+        "cer": 0.12641165755919853,
+        "substitutions": 680,
+        "deletions": 13,
+        "insertions": 1,
+        "reference_characters": 5490,
+        "cer_with_punctuation": 0.12641165755919853,
+        "exact": 0.5461538461538461
+      },
+      "biography_atiśa": {
+        "n": 120,
+        "cer": 0.18214285714285713,
+        "substitutions": 249,
+        "deletions": 5,
+        "insertions": 1,
+        "reference_characters": 1400,
+        "cer_with_punctuation": 0.17105263157894737,
+        "exact": 0.375
+      },
+      "bodhicaryavatara_1-4": {
+        "n": 320,
+        "cer": 0.10690423162583519,
+        "substitutions": 473,
+        "deletions": 6,
+        "insertions": 1,
+        "reference_characters": 4490,
+        "cer_with_punctuation": 0.10690423162583519,
+        "exact": 0.5625
+      },
+      "bodhicaryavatara_5_8": {
+        "n": 800,
+        "cer": 0.12020676691729323,
+        "substitutions": 1263,
+        "deletions": 14,
+        "insertions": 2,
+        "reference_characters": 10640,
+        "cer_with_punctuation": 0.12030075187969924,
+        "exact": 0.49
+      },
+      "saptaguṇvarṇanā_parikathā": {
+        "n": 40,
+        "cer": 0.13877551020408163,
+        "substitutions": 67,
+        "deletions": 1,
+        "insertions": 0,
+        "reference_characters": 490,
+        "cer_with_punctuation": 0.13877551020408163,
+        "exact": 0.325
+      },
+      "tai_tangut_tibetan": {
+        "n": 190,
+        "cer": 0.15767441860465117,
+        "substitutions": 336,
+        "deletions": 3,
+        "insertions": 0,
+        "reference_characters": 2150,
+        "cer_with_punctuation": 0.15767441860465117,
+        "exact": 0.4052631578947368
+      },
+      "tangut_legal_texts": {
+        "n": 440,
+        "cer": 0.14849023090586147,
+        "substitutions": 825,
+        "deletions": 8,
+        "insertions": 3,
+        "reference_characters": 5630,
+        "cer_with_punctuation": 0.14849023090586147,
+        "exact": 0.42954545454545456
+      },
+      "佛為海龍王說法印經": {
+        "n": 20,
+        "cer": 0.025,
+        "substitutions": 5,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_characters": 200,
+        "cer_with_punctuation": 0.025,
+        "exact": 0.85
+      },
+      "佛說瞻婆比丘經": {
+        "n": 60,
+        "cer": 0.11363636363636363,
+        "substitutions": 97,
+        "deletions": 3,
+        "insertions": 0,
+        "reference_characters": 880,
+        "cer_with_punctuation": 0.10957446808510639,
+        "exact": 0.4666666666666667
+      },
+      "佛說金耀童子經": {
+        "n": 60,
+        "cer": 0.1407766990291262,
+        "substitutions": 144,
+        "deletions": 1,
+        "insertions": 0,
+        "reference_characters": 1030,
+        "cer_with_punctuation": 0.1407766990291262,
+        "exact": 0.2
+      },
+      "修華嚴奧旨妄盡還源觀": {
+        "n": 210,
+        "cer": 0.1337037037037037,
+        "substitutions": 349,
+        "deletions": 11,
+        "insertions": 1,
+        "reference_characters": 2700,
+        "cer_with_punctuation": 0.12145214521452145,
+        "exact": 0.5619047619047619
+      },
+      "八千頌般若經增上慢品": {
+        "n": 120,
+        "cer": 0.10179640718562874,
+        "substitutions": 165,
+        "deletions": 4,
+        "insertions": 1,
+        "reference_characters": 1670,
+        "cer_with_punctuation": 0.09497206703910614,
+        "exact": 0.6416666666666667
+      },
+      "十二國": {
+        "n": 720,
+        "cer": 0.1141747572815534,
+        "substitutions": 1161,
+        "deletions": 8,
+        "insertions": 7,
+        "reference_characters": 10300,
+        "cer_with_punctuation": 0.10369733447979364,
+        "exact": 0.48055555555555557
+      },
+      "天盛律令節親門": {
+        "n": 40,
+        "cer": 0.19375,
+        "substitutions": 90,
+        "deletions": 2,
+        "insertions": 1,
+        "reference_characters": 480,
+        "cer_with_punctuation": 0.19375,
+        "exact": 0.525
+      },
+      "妙法蓮華心經": {
+        "n": 10,
+        "cer": 0.0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_characters": 100,
+        "cer_with_punctuation": 0.0,
+        "exact": 1.0
+      },
+      "妙法蓮華經": {
+        "n": 60,
+        "cer": 0.12790697674418605,
+        "substitutions": 110,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_characters": 860,
+        "cer_with_punctuation": 0.12790697674418605,
+        "exact": 0.3333333333333333
+      },
+      "孫子兵法三家注": {
+        "n": 100,
+        "cer": 0.13260869565217392,
+        "substitutions": 179,
+        "deletions": 1,
+        "insertions": 3,
+        "reference_characters": 1380,
+        "cer_with_punctuation": 0.123841059602649,
+        "exact": 0.48
+      },
+      "彌勒上生經御製發願文": {
+        "n": 10,
+        "cer": 0.15,
+        "substitutions": 18,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_characters": 120,
+        "cer_with_punctuation": 0.1357142857142857,
+        "exact": 0.7
+      },
+      "志公大師十二時歌注解": {
+        "n": 70,
+        "cer": 0.2462962962962963,
+        "substitutions": 133,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_characters": 540,
+        "cer_with_punctuation": 0.24181818181818182,
+        "exact": 0.2
+      },
+      "慈孝傳": {
+        "n": 460,
+        "cer": 0.14439746300211417,
+        "substitutions": 671,
+        "deletions": 9,
+        "insertions": 3,
+        "reference_characters": 4730,
+        "cer_with_punctuation": 0.14439746300211417,
+        "exact": 0.4282608695652174
+      },
+      "慈悲道場懺法": {
+        "n": 40,
+        "cer": 0.18064516129032257,
+        "substitutions": 111,
+        "deletions": 0,
+        "insertions": 1,
+        "reference_characters": 620,
+        "cer_with_punctuation": 0.1647887323943662,
+        "exact": 0.2
+      },
+      "慈悲道場懺法序": {
+        "n": 50,
+        "cer": 0.18070175438596492,
+        "substitutions": 101,
+        "deletions": 1,
+        "insertions": 1,
+        "reference_characters": 570,
+        "cer_with_punctuation": 0.15846153846153846,
+        "exact": 0.42
+      },
+      "拔濟苦難陀羅尼經": {
+        "n": 30,
+        "cer": 0.1380952380952381,
+        "substitutions": 56,
+        "deletions": 1,
+        "insertions": 1,
+        "reference_characters": 420,
+        "cer_with_punctuation": 0.1318181818181818,
+        "exact": 0.23333333333333334
+      },
+      "維摩詰經": {
+        "n": 530,
+        "cer": 0.12206095791001452,
+        "substitutions": 821,
+        "deletions": 12,
+        "insertions": 8,
+        "reference_characters": 6890,
+        "cer_with_punctuation": 0.11113989637305699,
+        "exact": 0.5943396226415094
+      },
+      "聖六字增壽大明陀羅尼經": {
+        "n": 30,
+        "cer": 0.09772727272727273,
+        "substitutions": 43,
+        "deletions": 0,
+        "insertions": 0,
+        "reference_characters": 440,
+        "cer_with_punctuation": 0.09772727272727273,
+        "exact": 0.6
+      },
+      "華嚴經": {
+        "n": 600,
+        "cer": 0.09989711934156378,
+        "substitutions": 944,
+        "deletions": 25,
+        "insertions": 2,
+        "reference_characters": 9720,
+        "cer_with_punctuation": 0.1,
+        "exact": 0.5566666666666666
+      },
+      "論語": {
+        "n": 660,
+        "cer": 0.12836438923395446,
+        "substitutions": 603,
+        "deletions": 12,
+        "insertions": 5,
+        "reference_characters": 4830,
+        "cer_with_punctuation": 0.11758241758241758,
+        "exact": 0.5515151515151515
+      },
+      "貞觀政要": {
+        "n": 40,
+        "cer": 0.20357142857142857,
+        "substitutions": 113,
+        "deletions": 0,
+        "insertions": 1,
+        "reference_characters": 560,
+        "cer_with_punctuation": 0.19032258064516128,
+        "exact": 0.4
+      },
+      "類林": {
+        "n": 1450,
+        "cer": 0.13450264296011533,
+        "substitutions": 2754,
+        "deletions": 43,
+        "insertions": 2,
+        "reference_characters": 20810,
+        "cer_with_punctuation": 0.13450264296011533,
+        "exact": 0.4241379310344828
+      }
+    }
+  }
+}

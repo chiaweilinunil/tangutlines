@@ -57,15 +57,15 @@ python src/evaluate.py --predictions eval/crnn_ctc/test_predictions.jsonl --json
 python src/error_analysis.py --predictions eval/crnn_ctc/test_predictions.jsonl
 ```
 
-The dataset build is deterministic with the default seed. Build parameters are recorded in `dataset/synthetic/build_config.json`.
+The dataset build is deterministic with the default seed. Build parameters are recorded in `dataset/synthetic/build_config.json`. The builder removes the editions' punctuation by default; the released dataset keeps it and is reproduced with `--keep-punctuation`.
 
 ## Results
 
-Results on the 7,800-image synthetic test split:
+Results on the 7,800-image synthetic test split. Punctuation is removed from references and predictions before scoring, because it is editorial and absent from manuscripts.
 
 | Model | CER | Exact-line accuracy |
 | --- | ---: | ---: |
-| CRNN-CTC | 12.40% | 48.62% |
-| SVTR-CTC | 10.88% | 48.69% |
+| CRNN-CTC | 12.77% | 48.63% |
+| SVTR-CTC | 11.06% | 48.97% |
 
 Detailed results and released predictions are available in [`eval/`](eval/).

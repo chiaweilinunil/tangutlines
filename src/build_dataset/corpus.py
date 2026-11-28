@@ -34,6 +34,10 @@ def count_tangut(text: str) -> int:
     return sum(1 for ch in text if is_ocr_character(ch))
 
 
+def strip_punctuation(text: str) -> str:
+    return "".join(ch for ch in text if ch not in KEPT_PUNCTUATION)
+
+
 def normalise_line(raw: str, keep_punctuation: bool = True) -> str:
     text = unicodedata.normalize("NFC", raw)
     text = _BRACKETED.sub("", text)
@@ -101,7 +105,7 @@ def load_corpus(
     corpus_dir: str | Path,
     min_chars: int = 4,
     max_chars: int = 18,
-    keep_punctuation: bool = True,
+    keep_punctuation: bool = False,
     deduplicate: bool = True,
     exclude: tuple[str, ...] = ("README.md",),
 ) -> tuple[list[TextLine], CorpusStats]:
@@ -120,10 +124,14 @@ def load_corpus(
         raw_text = path.read_text(encoding="utf-8")
         for src_no, raw in enumerate(raw_text.splitlines(), start=1):
             stats.raw_lines += 1
-            normalised = normalise_line(raw, keep_punctuation=keep_punctuation)
+            # Punctuation marks the clause boundaries that chunk_line prefers to
+            # split at, so it is removed only after chunking.
+            normalised = normalise_line(raw, keep_punctuation=True)
             if not normalised:
                 continue
             for chunk in chunk_line(normalised, max_chars):
+                if not keep_punctuation:
+                    chunk = strip_punctuation(chunk)
                 n = count_tangut(chunk)
                 if n < min_chars:
                     stats.dropped_too_short += 1

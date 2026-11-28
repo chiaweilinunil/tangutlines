@@ -5,9 +5,12 @@
         --json-out eval/crnn_ctc/test_results.json
 
 Micro-CER is the primary metric: total edit distance over total reference
-characters. Exact-line accuracy, punctuation-stripped CER and the
-substitution/deletion/insertion split are reported alongside, broken down by
-tier, layout, font and document.
+characters. The seven CJK punctuation marks are removed from reference and
+prediction before scoring: they are editorial, added by modern editors, and do
+not occur in manuscripts. Exact-line accuracy and the
+substitution/deletion/insertion split are computed on the same punctuation-free
+text; CER with punctuation is reported alongside. All are broken down by tier,
+layout, font and document.
 
 Coverage is strict: exactly one prediction per expected sample. A missing or
 duplicated prediction is an error rather than a skipped row, because scoring a
@@ -27,7 +30,7 @@ from pathlib import Path
 # Importable when run directly as a script, not only as a module.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from build_dataset.corpus import KEPT_PUNCTUATION
+from build_dataset.corpus import strip_punctuation
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATASET = ROOT / "dataset" / "synthetic"
@@ -99,10 +102,6 @@ def edit_counts(reference: str, prediction: str) -> tuple[int, int, int]:
     return substitutions, deletions, insertions
 
 
-def strip_punctuation(text: str) -> str:
-    return "".join(ch for ch in text if ch not in KEPT_PUNCTUATION)
-
-
 class Accumulator:
     def __init__(self) -> None:
         self.edits = 0
@@ -110,22 +109,22 @@ class Accumulator:
         self.deletions = 0
         self.insertions = 0
         self.ref_chars = 0
-        self.no_punctuation_edits = 0
-        self.no_punctuation_ref_chars = 0
+        self.with_punctuation_edits = 0
+        self.with_punctuation_ref_chars = 0
         self.exact = 0
         self.n = 0
 
     def add(self, reference: str, prediction: str) -> None:
+        self.with_punctuation_edits += levenshtein(reference, prediction)
+        self.with_punctuation_ref_chars += len(reference)
+        reference = strip_punctuation(reference)
+        prediction = strip_punctuation(prediction)
         substitutions, deletions, insertions = edit_counts(reference, prediction)
         self.substitutions += substitutions
         self.deletions += deletions
         self.insertions += insertions
         self.edits += substitutions + deletions + insertions
         self.ref_chars += len(reference)
-        ref_no_p = strip_punctuation(reference)
-        pred_no_p = strip_punctuation(prediction)
-        self.no_punctuation_edits += levenshtein(ref_no_p, pred_no_p)
-        self.no_punctuation_ref_chars += len(ref_no_p)
         self.exact += reference == prediction
         self.n += 1
 
@@ -134,10 +133,10 @@ class Accumulator:
         return self.edits / self.ref_chars if self.ref_chars else float("nan")
 
     @property
-    def punctuation_stripped_cer(self) -> float:
-        if not self.no_punctuation_ref_chars:
+    def cer_with_punctuation(self) -> float:
+        if not self.with_punctuation_ref_chars:
             return float("nan")
-        return self.no_punctuation_edits / self.no_punctuation_ref_chars
+        return self.with_punctuation_edits / self.with_punctuation_ref_chars
 
     @property
     def exact_rate(self) -> float:
@@ -334,7 +333,7 @@ def report(
 
     lines = [f"scored {overall.n:,} of {len(manifest):,} samples\n"]
     lines.append(
-        f"  CER {overall.cer:7.4f}   CER-no-p {overall.punctuation_stripped_cer:7.4f}   "
+        f"  CER {overall.cer:7.4f}   CER+p {overall.cer_with_punctuation:7.4f}   "
         f"exact {overall.exact_rate:7.4f}\n"
     )
     lines.append(
@@ -353,13 +352,13 @@ def report(
         )
         lines.append(f"\nby {field}:")
         lines.append(
-            f"  {'':28s} {'n':>7s} {'CER':>8s} {'CER-no-p':>9s} {'exact':>8s}"
+            f"  {'':28s} {'n':>7s} {'CER':>8s} {'CER+p':>9s} {'exact':>8s}"
         )
         for key in keys:
             acc = table[key]
             lines.append(
                 f"  {key[:28]:28s} {acc.n:7d} {acc.cer:8.4f} "
-                f"{acc.punctuation_stripped_cer:9.4f} {acc.exact_rate:8.4f}"
+                f"{acc.cer_with_punctuation:9.4f} {acc.exact_rate:8.4f}"
             )
     return "\n".join(lines), overall, groups
 
@@ -372,7 +371,7 @@ def _metric_payload(acc: Accumulator) -> dict[str, int | float]:
         "deletions": acc.deletions,
         "insertions": acc.insertions,
         "reference_characters": acc.ref_chars,
-        "punctuation_stripped_cer": acc.punctuation_stripped_cer,
+        "cer_with_punctuation": acc.cer_with_punctuation,
         "exact": acc.exact_rate,
     }
 

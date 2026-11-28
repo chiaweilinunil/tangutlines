@@ -100,8 +100,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     text = p.add_argument_group("text extraction")
     text.add_argument("--min-chars", type=int, default=4, help="drop lines shorter than this")
     text.add_argument("--max-chars", type=int, default=18, help="chunk lines longer than this")
-    text.add_argument("--no-punctuation", action="store_true",
-                      help="strip CJK punctuation from labels and images")
+    text.add_argument("--keep-punctuation", action="store_true",
+                      help="keep the editions' CJK punctuation in labels and images "
+                           "(reproduces the released build; removed by default)")
     text.add_argument("--keep-duplicates", action="store_true",
                       help="do not drop repeated lines (risks train/test leakage)")
 
@@ -309,7 +310,7 @@ def main(argv: list[str] | None = None) -> int:
         corpus_dir,
         min_chars=args.min_chars,
         max_chars=args.max_chars,
-        keep_punctuation=not args.no_punctuation,
+        keep_punctuation=args.keep_punctuation,
         deduplicate=not args.keep_duplicates,
     )
     if args.limit:
@@ -498,7 +499,7 @@ def main(argv: list[str] | None = None) -> int:
         },
         "min_chars": args.min_chars,
         "max_chars": args.max_chars,
-        "keep_punctuation": not args.no_punctuation,
+        "keep_punctuation": args.keep_punctuation,
         "deduplicate": not args.keep_duplicates,
         "layouts": layouts,
         "tiers": tiers,

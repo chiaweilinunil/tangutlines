@@ -1,0 +1,12 @@
+{
+  "cache": "/content/proj/runs_dataset2/post_ocr/svtr_ctc/val.npz",
+  "split": "val",
+  "samples": 1718,
+  "beam_width": 25,
+  "token_topk": 20,
+  "oracle_hit_rate": 0.742142,
+  "top1_rate": 0.568102,
+  "mean_rank_when_present": 2.085,
+  "top1_cer": 0.074754,
+  "oracle_cer": 0.046948
+}

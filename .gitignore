@@ -38,3 +38,7 @@ venv/
 .DS_Store
 Icon?
 *.icloud
+
+# --- Hugging Face release ----------------------------------------------
+# Staged by src/export_hf.py; uploaded with `hf upload`, not committed.
+hf_release/

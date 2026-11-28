@@ -5,9 +5,11 @@ from a digital corpus, and a small real set cropped from manuscript photographs.
 
 ```
 dataset/
-  build_config.json                every build parameter, plus SHA-256 of each
-                                   corpus file, font, and source module
   synthetic/
+    build_config.json              every build parameter, plus SHA-256 of each
+                                   corpus file, font, and source module
+    charset.tsv                    every Tangut codepoint (7,059): corpus count
+                                   and number of typefaces that render it
     lines.jsonl                    the 8,612 source lines
     images/{train,val,test}/
       metadata.jsonl               one record per image: the labels
@@ -22,7 +24,8 @@ dataset/
 
 23,464 images from 8,612 lines across 29 works: 111,463 Tangut characters over
 2,809 distinct Tangut characters, plus 4,407 punctuation marks over 7 types.
-Lines are 4–18 characters long, mean 12.9.
+Lines are 4–18 Tangut characters long, mean 12.9, not counting punctuation
+(4–24, mean 13.5, with it).
 
 | split | images | lines | renders per line |
 |---|---:|---:|---:|
@@ -30,8 +33,15 @@ Lines are 4–18 characters long, mean 12.9.
 | val | 1,718 | 859 | 2 |
 | test | 7,800 | 780 | 10 |
 
-Test lines are rendered in all five typefaces and both layouts, so per-typeface and per-layout comparisons are paired by `line_id`. Train and validation lines
-get one typeface and one degradation tier sampled per line. Layouts are exactly balanced, 11,732 images each; tiers and typefaces are not, because tiers are sampled by weight and a typeface is only used for lines it can fully render.
+Train and validation lines get one typeface and one degradation tier per line,
+shared by both layouts. The typeface is sampled uniformly among those that
+render every character of the line; the tier is sampled with weights
+clean 40%, light 25%, medium 20%, heavy 15%. Test lines are rendered in all
+five typefaces and both layouts at a single tier per line, with tiers balanced
+at 195 lines each, so per-typeface and per-layout comparisons are paired by
+`line_id`. Layouts are exactly balanced, 11,732 images each; tiers and
+typefaces are not, because train and validation tiers are sampled by weight and
+a typeface is only used for lines it can fully render.
 
 | tier | images | | typeface | images |
 |---|---:|---|---|---:|
@@ -47,14 +57,29 @@ an unseen work. Duplicate lines are removed before splitting: several editions
 repeat formulaic Buddhist phrasing verbatim, which would otherwise put identical
 strings on both sides of the split.
 
+**The test split contains no character that any typeface lacks.** Lines are
+assigned 80:10:10 before rendering. Pairing needs every test line to render in
+all five typefaces, so the 100 test lines containing a character missing from
+at least one typeface were then dropped: 8,712 candidate lines, 8,612 rendered.
+This filter applies to the test split only. 982 train and validation lines
+(885 train, 97 val) contain such characters and are kept, rendered in a
+typeface that covers them. The 69 characters with incomplete typeface coverage
+(`n_fonts` < 5 in `charset.tsv`, 1,181 occurrences) therefore appear in train
+and validation but never in test, and the realised split is 6,973 / 859 / 780
+lines (81 / 10 / 9%).
+
 `metadata.jsonl` fields: `file_name`, `sample_id`, `split`, `line_id`, `doc`,
 `source_line`, `text`, `lfw`, `codepoints`, `layout`, `font`, `tier`,
 `n_chars`. `text` is the OCR target; `lfw` gives Li Fanwen catalogue numbers
-and `codepoints` an ASCII-safe form of the same string.
+and `codepoints` an ASCII-safe form of the same string. `n_chars` counts
+Tangut characters only, so it is shorter than `text` on the 2,534 lines that
+contain punctuation.
 
-The build is deterministic given `seed = 20260805`; rebuild with
-`src/build_dataset/`. 100 of 8,712 candidate lines were dropped because not
-every test typeface could render them.
+The build is deterministic given `seed = 20260805`. The builder in
+`src/build_dataset/` now removes punctuation by default; run it with
+`--keep-punctuation` to reproduce this release's lines exactly. Because of that
+change, the hashes of `corpus.py` and `build_dataset.py` in `build_config.json`
+identify the builder version used for this release, not the current files.
 
 ## Real
 
